@@ -22,7 +22,8 @@ class LmflowFfmpeg < Formula
     on_intel do
       url "https://github.com/lmflow-ai/lmflow/releases/download/v0.9.0/lmflow-v0.9.0-linux-x86_64-ffmpeg.tar.gz"
       sha256 "48c927147ebfda2a28b484e803804d771258dc363536b8f33c97a106044020f9"
-    end  end
+    end
+  end
 
   def install
     # Keep bin/, lib/, and include/ together under libexec so @loader_path/../lib,
