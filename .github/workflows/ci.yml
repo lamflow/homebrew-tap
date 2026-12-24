@@ -11,7 +11,7 @@ jobs:
     name: validate formulas & checksums
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Ruby syntax check
         run: |
@@ -70,6 +70,7 @@ jobs:
             exit 0
           fi
           brew --version
-          brew install --formula ./Formula/lmflow.rb
-          brew test lmflow
+          brew tap lmflow-ai/tap "$PWD"
+          brew install lmflow-ai/tap/lmflow
+          brew test lmflow-ai/tap/lmflow
           lmflow --version
