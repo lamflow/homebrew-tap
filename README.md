@@ -66,7 +66,7 @@ cmake -S . -B build -DCMAKE_PREFIX_PATH="$(brew --prefix lmflow)/libexec"
 | Formula | macOS (`arm64`) | Linux (`x86_64`) | Linux (`aarch64`) |
 | --- | :---: | :---: | :---: |
 | `lmflow` | ✅ | ✅ | ✅ |
-| `lmflow-ffmpeg` | ✅ | ✅ | — |
+| `lmflow-ffmpeg` | ✅ | ✅ | ✅ |
 
 All tarballs are downloaded directly from official [LMFlow GitHub Releases](https://github.com/lmflow-ai/lmflow/releases) and verified against their release `SHA256SUMS.txt`.
 
