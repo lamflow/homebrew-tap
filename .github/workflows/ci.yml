@@ -1,0 +1,75 @@
+name: Formula CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: validate formulas & checksums
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ruby syntax check
+        run: |
+          for f in Formula/*.rb; do
+            echo "Checking $f"
+            ruby -c "$f"
+          done
+
+      - name: Verify release URLs and SHA-256 digests
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib, re, urllib.request
+
+          url_re = re.compile(r'url\s+"([^"]+)"')
+          sha_re = re.compile(r'sha256\s+"([0-9a-f]{64})"')
+
+          checked = 0
+          for formula in sorted(pathlib.Path("Formula").glob("*.rb")):
+              lines = formula.read_text(encoding="utf-8").splitlines()
+              i = 0
+              while i < len(lines):
+                  m_url = url_re.search(lines[i])
+                  if m_url:
+                      url = m_url.group(1)
+                      m_sha = sha_re.search(lines[i + 1]) if i + 1 < len(lines) else None
+                      assert m_sha, f"Missing sha256 right after url in {formula}:{i+1}"
+                      expected = m_sha.group(1)
+                      print(f"Downloading {url} ...")
+                      h = hashlib.sha256()
+                      with urllib.request.urlopen(url, timeout=60) as resp:
+                          assert resp.status == 200, f"HTTP {resp.status} for {url}"
+                          while True:
+                              chunk = resp.read(1 << 20)
+                              if not chunk:
+                                  break
+                              h.update(chunk)
+                      actual = h.hexdigest()
+                      assert actual == expected, f"SHA-256 mismatch for {url}: got {actual}, expected {expected}"
+                      print(f"  OK {actual}")
+                      checked += 1
+                      i += 2
+                      continue
+                  i += 1
+          assert checked >= 5, f"Expected >= 5 formula URLs, checked {checked}"
+          print(f"Verified {checked} formula archive URLs and SHA-256 digests.")
+          PY
+
+      - name: Smoke-test brew install & brew test (Linux)
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
+        run: |
+          export PATH="/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:$PATH"
+          if ! command -v brew >/dev/null 2>&1; then
+            echo "Homebrew not preinstalled on this runner; skipping brew smoke test."
+            exit 0
+          fi
+          brew --version
+          brew install --formula ./Formula/lmflow.rb
+          brew test lmflow
+          lmflow --version
