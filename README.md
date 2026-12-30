@@ -1,90 +1,82 @@
-# LMFlow Homebrew Tap
+# LamFlow Homebrew Tap
 
-[![CI](https://github.com/lmflow-ai/homebrew-tap/actions/workflows/ci.yml/badge.svg)](https://github.com/lmflow-ai/homebrew-tap/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/lmflow-ai/lmflow?label=lmflow)](https://github.com/lmflow-ai/lmflow/releases)
+[![CI](https://github.com/lamflow/homebrew-tap/actions/workflows/ci.yml/badge.svg)](https://github.com/lamflow/homebrew-tap/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/lamflow/lamflow?label=lamflow)](https://github.com/lamflow/lamflow/releases)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-Official [Homebrew](https://brew.sh/) tap for [LMFlow](https://github.com/lmflow-ai/lmflow) — the real-time multimodal and AI dataflow-graph engine (native `lmflow` CLI, C/C++ SDK, and built-in C++/FFmpeg kernel plugins).
+Official [Homebrew](https://brew.sh/) tap for [LamFlow](https://github.com/lamflow/lamflow) ([Docs](https://lamflow.github.io/lamflow/) · [Studio](https://lamflow.github.io/studio/) · [Portal](https://lamflow.github.io/)) — the real-time multimodal and AI dataflow-graph engine (native CLI, C/C++ SDK, and built-in C++/FFmpeg kernel plugins).
+
+> **Rebrand notice (v0.11.0 → v0.12.0):** The project has renamed from **LMFlow** to **LamFlow**. The currently published `v0.11.0` release formulas remain `lmflow` / `lmflow-ffmpeg` so existing checksums and installs stay green; starting with `v0.12.0`, this tap publishes `lamflow` and `lamflow-ffmpeg`.
 
 ## Installation
 
-### Standard CLI + C/C++ SDK
+### Current Release (`v0.11.0`)
 
 ```bash
-brew tap lmflow-ai/tap
+brew tap lamflow/tap
 brew install lmflow
+# or with FFmpeg media kernel plugins:
+brew install lamflow/tap/lmflow-ffmpeg
 ```
 
-Or in a single command:
+### Upcoming `v0.12.0+` Formulas
 
 ```bash
-brew install lmflow-ai/tap/lmflow
+brew tap lamflow/tap
+brew install lamflow
+# or with FFmpeg media kernel plugins:
+brew install lamflow/tap/lamflow-ffmpeg
 ```
 
-### With FFmpeg Media Kernel Plugins
-
-Includes `VideoDecode`, `AudioDecode`, `MediaCapture`, and related FFmpeg-backed plugins (depends on Homebrew `ffmpeg`):
-
-```bash
-brew install lmflow-ai/tap/lmflow-ffmpeg
-```
-
-*(Note: `lmflow` and `lmflow-ffmpeg` both install the `lmflow` executable and are mutually exclusive.)*
+*(Note: standard and `-ffmpeg` formulas install the same CLI executable and are mutually exclusive.)*
 
 ## Upgrading
 
 ```bash
 brew update
-brew upgrade lmflow
+brew upgrade lmflow   # or lamflow on v0.12.0+
 ```
 
 ## Verify Installation & Install Plugins
 
 ```bash
-lmflow --version
-lmflow kernels --json
+lamflow --version
+lamflow kernels --json
 
 # Discover and install official out-of-tree AI & media plugins:
-lmflow plugin search
-lmflow plugin install lmflow-onnx
-lmflow plugin install lmflow-ncnn
-lmflow plugin install lmflow-whisper
-lmflow plugin install lmflow-llama
-lmflow plugin install lmflow-tts
+lamflow plugin search
+lamflow plugin install lamflow-onnx
+lamflow plugin install lamflow-ncnn
+lamflow plugin install lamflow-whisper
+lamflow plugin install lamflow-llama
+lamflow plugin install lamflow-tts
 ```
 
 ## Using the C/C++ SDK with CMake
 
-Headers (`include/lmflow/`), libraries (`lib/`), and CMake config packages (`lib/cmake/lmflow/`) are installed under the formula's `libexec` prefix:
+Headers (`include/lamflow/`), libraries (`lib/`), and CMake config packages (`lib/cmake/lamflow/`) are installed under the formula's `libexec` prefix:
 
 ```bash
-cmake -S . -B build -DCMAKE_PREFIX_PATH="$(brew --prefix lmflow)/libexec"
+cmake -S . -B build -DCMAKE_PREFIX_PATH="$(brew --prefix lamflow)/libexec"
 ```
 
 ## Supported Platforms
 
 | Formula | macOS (`arm64`) | Linux (`x86_64`) | Linux (`aarch64`) |
 | --- | :---: | :---: | :---: |
-| `lmflow` | ✅ | ✅ | ✅ |
-| `lmflow-ffmpeg` | ✅ | ✅ | ✅ |
+| `lamflow` (`v0.11.0`: `lmflow`) | ✅ | ✅ | ✅ |
+| `lamflow-ffmpeg` (`v0.11.0`: `lmflow-ffmpeg`) | ✅ | ✅ | ✅ |
 
-All tarballs are downloaded directly from official [LMFlow GitHub Releases](https://github.com/lmflow-ai/lmflow/releases) and verified against their release `SHA256SUMS.txt`.
+All tarballs are downloaded directly from official [LamFlow GitHub Releases](https://github.com/lamflow/lamflow/releases) and verified against their release `SHA256SUMS.txt`.
 
 ## Maintainers
 
-Regenerate formulas for a new LMFlow release from the main repository:
+Regenerate formulas for a new LamFlow (`v0.12.0+`) release from the main repository:
 
 ```bash
-python3 scripts/generate_homebrew_formula.py \
-  --version vX.Y.Z \
-  --checksums SHA256SUMS.txt \
-  --out /path/to/homebrew-tap/Formula/lmflow.rb
+python3 scripts/generate_homebrew_formula.py   --version vX.Y.Z   --checksums SHA256SUMS.txt   --out /path/to/homebrew-tap/Formula/lamflow.rb
 
-python3 scripts/generate_homebrew_formula.py \
-  --version vX.Y.Z \
-  --checksums SHA256SUMS.txt \
-  --ffmpeg \
-  --out /path/to/homebrew-tap/Formula/lmflow-ffmpeg.rb
+python3 scripts/generate_homebrew_formula.py   --version vX.Y.Z   --checksums SHA256SUMS.txt   --ffmpeg   --out /path/to/homebrew-tap/Formula/lamflow-ffmpeg.rb
 ```
 
 ## License

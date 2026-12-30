@@ -70,7 +70,13 @@ jobs:
             exit 0
           fi
           brew --version
-          brew tap lmflow-ai/tap "$PWD"
-          brew install lmflow-ai/tap/lmflow
-          brew test lmflow-ai/tap/lmflow
-          lmflow --version
+          brew tap lamflow/tap "$PWD"
+          if [ -f Formula/lamflow.rb ]; then
+            brew install lamflow/tap/lamflow
+            brew test lamflow/tap/lamflow
+            lamflow --version
+          else
+            brew install lamflow/tap/lmflow
+            brew test lamflow/tap/lmflow
+            lmflow --version
+          fi
